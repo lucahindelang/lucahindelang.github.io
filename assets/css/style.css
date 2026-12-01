@@ -334,8 +334,9 @@ a.card:hover .card-icon { background: var(--pink); }
   }
   .toc::-webkit-scrollbar { display: none; }
   .toc h4 { display: none; }
-  .toc a { flex: none; border: 1px solid var(--gray-2); border-radius: 999px; padding: .3rem .8rem; font-size: 13px; }
-  .toc a.active { background: var(--pink); border-color: var(--pink); color: var(--white); }
+  .doc-layout .toc a { flex: none; border: 1px solid var(--gray-2); border-radius: 999px; padding: .3rem .8rem; font-size: 13px; color: var(--gray-4); }
+  .doc-layout .toc a:hover { color: var(--pink); border-color: var(--pink); }
+  .doc-layout .toc a.active, .doc-layout .toc a.active:hover { background: var(--pink); border-color: var(--pink); color: var(--white); }
 }
 
 .toc { position: sticky; top: calc(var(--nav-h) + 24px); font-size: 13.5px; }
