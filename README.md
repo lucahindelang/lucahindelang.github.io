@@ -45,3 +45,7 @@ assets/img/               profile.jpg, favicon.svg
 - Quellen: `cv/src/CV_de.tex` (mit Foto), `cv/src/CV_en.tex` (ohne Foto), Layout in `cv/src/cv-style.tex`.
 - Bauen: `powershell -File cv/build.ps1` → PDFs landen in `assets/docs/` und sind auf der CV-Seite verlinkt.
 - Benötigt MiKTeX/TeX Live (pdflatex, Pakete: lato, sourcecodepro, fontawesome5, titlesec, enumitem, tikz).
+
+## Cache / Versionsnummer
+CSS und JS werden mit `?v=JJJJMMTTHHMM` eingebunden, damit Änderungen sofort bei allen Besuchern ankommen.
+Nach Änderungen an `style.css` oder `main.js` die Nummer in allen HTML-Dateien erhöhen (Suchen & Ersetzen).
