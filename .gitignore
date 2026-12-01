@@ -18,3 +18,8 @@ cv/build/
 *.log
 *.out
 *.synctex.gz
+
+# Rohvideos (zu groß für GitHub, nur lokal)
+*.avi
+*.mov
+*.mkv
