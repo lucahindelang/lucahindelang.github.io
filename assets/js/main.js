@@ -193,11 +193,13 @@ function initPreviews() {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "load-preview";
+    const url = new URL(src, location.href);
+    const label = url.origin === location.origin ? url.pathname.replace(/\/$/, "") : url.host;
     btn.innerHTML = `<span class="play">${ICONS.play}</span><span>Live-Vorschau starten</span>
-      <small>Lädt ${new URL(src).host} (GitHub Pages)</small>`;
+      <small>Lädt ${label}</small>`;
     btn.addEventListener("click", () => {
       const f = document.createElement("iframe");
-      f.src = src;
+      f.src = url.href;
       f.title = body.dataset.title || "Live-Vorschau";
       f.loading = "lazy";
       f.setAttribute("allow", "fullscreen");
