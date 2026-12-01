@@ -1,0 +1,75 @@
+% ============================================================================
+%  Résumé – English (no photo: standard for US/UK and international tech roles)
+%  Build: run build.ps1 in cv/  (or: pdflatex CV_en.tex)
+% ============================================================================
+\documentclass[10pt]{article}
+\usepackage[english]{babel}
+\input{cv-style}
+
+\hypersetup{pdftitle={Resume – Luca Hindelang}, pdfauthor={Luca Hindelang}}
+
+\begin{document}
+
+\cvheader{Luca Hindelang}
+  {Mechatronics \;·\; Digital Engineering \;·\; Automation \& SCADA}
+  {\contact{\faEnvelope[regular]}{\href{mailto:contact@lucahindelang.com}{contact@lucahindelang.com}}\sep
+   \contact{\faGlobe}{\href{https://www.lucahindelang.com}{lucahindelang.com}}\sep
+   \contact{\faMapMarker*}{Tyrol, Austria}\sep
+   \contact{\faLinkedin}{\href{https://www.linkedin.com/in/luca-hindelang-01a694359/}{LinkedIn}}\sep
+   \contact{\faGithub}{\href{https://github.com/lucahindelang}{GitHub}}}
+  {}
+
+% ────────────────────────────────────────────────────────────────────────────
+\section{Summary}
+Mechatronics technician with four years of hands-on experience in automation -- from
+control cabinets to SCADA systems. Currently studying Digital Engineering.
+
+% ────────────────────────────────────────────────────────────────────────────
+\section{Experience}
+
+\entry{Plansee SE}{2022 -- 2025}{Electrician -- Facility \& SCADA Systems}{Reutte, Austria}
+\begin{itemize}
+  \item Operated and maintained the electrical facility infrastructure
+  \item Monitored and visualized plant data via SCADA (WinCC Open Architecture)
+  \item Expanded existing SCADA systems
+  \item Performed switching operations in high- and low-voltage installations
+\end{itemize}
+\gap
+
+\entry{Multivac Maschinenbau GmbH}{2021 -- 2022}{Mechatronics Technician -- Electrical \& Mechanical Assembly}{}
+\begin{itemize}
+  \item Assembled, wired and commissioned sub-assemblies for packaging machines
+\end{itemize}
+
+% ────────────────────────────────────────────────────────────────────────────
+\section{Education}
+
+\entry{Ingenieurkolleg Reutte}{2025 -- 09/2027}{Mechatronics -- Digital Engineering (post-secondary engineering program)}{in progress}
+\gap
+\entry{Multivac Maschinenbau GmbH}{2017 -- 2021}{Apprenticeship in Mechatronics -- Manufacturing \& PLC Technology}{}
+
+% ────────────────────────────────────────────────────────────────────────────
+\section{Projects}
+
+\project{Bit Manipulation in C/C++}{Website}{https://www.lucahindelang.com/work/c_cpp/}
+  {Setting, clearing, toggling and printing bits -- documented step by step.}{C/C++ · Arduino}
+\project{DH Transformations}{Live demo}{https://lucahindelang.github.io/DHKonvention/}
+  {Interactive simulation of the Denavit--Hartenberg convention for robot kinematics.}{JavaScript}
+
+% ────────────────────────────────────────────────────────────────────────────
+\section{Certifications \& Training}
+\begin{itemize}
+  \item Certified WinCC Open Architecture Basic Training
+  \item Switching authorization for high- and low-voltage installations
+\end{itemize}
+
+% ────────────────────────────────────────────────────────────────────────────
+\section{Skills}
+\begin{tabularx}{\linewidth}{@{}p{3.3cm}X@{}}
+  \skillrow{Automation}{PLC, WinCC OA (SCADA), control cabinets, sensors \& actuators}
+  \skillrow{Programming}{C/C++, Python, JavaScript}
+  \skillrow{Tools}{Git, Docker, Linux, VS Code, Autodesk Fusion}
+  \skillrow{Languages}{German (native), English (B2)}
+\end{tabularx}
+
+\end{document}

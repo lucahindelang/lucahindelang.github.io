@@ -1,0 +1,91 @@
+% ============================================================================
+%  cv-style.tex – gemeinsames Layout für CV_de.tex und CV_en.tex
+%  Design: Schwarz/Weiß + Pink (#C12872) wie www.lucahindelang.com
+%  Einspaltig, echter Text (ATS-lesbar), 1 Seite A4
+% ============================================================================
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper, left=1.8cm, right=1.8cm, top=1.6cm, bottom=1.3cm]{geometry}
+\usepackage[default]{lato}
+\usepackage[scale=0.92]{sourcecodepro}
+\usepackage{microtype}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage{fontawesome5}
+\usepackage[hidelinks]{hyperref}
+
+% ── Farben ──────────────────────────────────────────────────────────────────
+\definecolor{ink}{HTML}{111111}
+\definecolor{pink}{HTML}{C12872}
+\definecolor{muted}{HTML}{6B6B6B}
+\definecolor{rule}{HTML}{DDDDDD}
+\color{ink}
+
+% ── Grundeinstellungen ──────────────────────────────────────────────────────
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\pagestyle{empty}
+\linespread{1.08}
+\setlist[itemize]{leftmargin=1.1em, itemsep=1pt, topsep=3pt, parsep=0pt,
+  label={\textcolor{pink}{\scriptsize\raisebox{0.25ex}{$\blacktriangleright$}}}}
+
+% ── Abschnitte: "// Titel" in Monospace + feine Linie ──────────────────────
+\setcounter{secnumdepth}{0}
+\titleformat{\section}
+  {\ttfamily\bfseries\normalsize\color{ink}}
+  {}{0em}
+  {\textcolor{pink}{//}\hspace{0.45em}\MakeUppercase}
+  [\vspace{-0.55em}{\color{rule}\rule{\linewidth}{0.6pt}}]
+\titlespacing*{\section}{0pt}{1.2em}{0.6em}
+
+% ── Kopfzeile ───────────────────────────────────────────────────────────────
+% \cvheader{Name}{Untertitel}{Kontaktzeile}{Bildpfad oder leer}
+\newcommand{\cvheader}[4]{%
+  \begin{minipage}[c]{\if\relax\detokenize{#4}\relax\linewidth\else0.76\linewidth\fi}
+    {\ttfamily\fontsize{25}{28}\selectfont\bfseries #1\textcolor{pink}{\_}}\\[0.45em]
+    {\large\color{muted} #2}\\[0.75em]
+    {\small #3}
+  \end{minipage}%
+  \if\relax\detokenize{#4}\relax\else
+  \hfill
+  \begin{minipage}[c]{0.2\linewidth}\raggedleft
+    \begin{tikzpicture}
+      \clip[rounded corners=6pt] (0,0) rectangle (2.7cm,2.7cm);
+      \node[anchor=south west, inner sep=0] at (0,0) {\includegraphics[width=2.7cm,height=2.7cm]{#4}};
+    \end{tikzpicture}
+  \end{minipage}%
+  \fi
+  \par\vspace{0.7em}
+  {\color{pink}\rule{2.2cm}{2.2pt}}{\color{ink}\rule{\dimexpr\linewidth-2.2cm\relax}{0.4pt}}
+  \par\vspace{0.1em}
+}
+
+% Kontakt-Element: Icon + Text
+\newcommand{\contact}[2]{\mbox{\textcolor{pink}{#1}\hspace{0.35em}#2}}
+\newcommand{\sep}{\hspace{0.55em}\textcolor{rule}{|}\hspace{0.55em}}
+
+% ── Einträge ────────────────────────────────────────────────────────────────
+% \entry{Organisation}{Zeitraum}{Rolle}{Ort}
+\newcommand{\entry}[4]{%
+  \par\noindent
+  {\bfseries #1}\hfill{\ttfamily\small\color{muted} #2}\\
+  {\color{ink}#3}\if\relax\detokenize{#4}\relax\else\textcolor{muted}{\;·\;#4}\fi
+  \par
+}
+\newcommand{\gap}{\par\vspace{0.65em}}
+
+% Projekt: \project{Name}{URL-Text}{URL}{Beschreibung}{Tech}
+\newcommand{\project}[5]{%
+  \par\noindent
+  {\bfseries #1}\hspace{0.6em}{\small\href{#3}{\textcolor{pink}{#2\,\scriptsize\faExternalLink*}}}\hfill{\small\color{muted}#5}\\
+  {\small #4}\par\vspace{0.5em}
+}
+
+% Skill-Zeile in Tabelle
+\newcommand{\skillrow}[2]{\textbf{#1} & #2 \\[2pt]}

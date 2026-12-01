@@ -1,0 +1,116 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[ngerman]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\geometry{
+  left=2cm,
+  right=2cm,
+  top=2cm,
+  bottom=2cm
+}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+% ── Colour palette ──────────────────────────────────────────────────────────
+\definecolor{accent}{RGB}{25, 70, 130}
+\definecolor{muted}{RGB}{110, 110, 110}
+
+% ── Hyperlinks ───────────────────────────────────────────────────────────────
+\hypersetup{colorlinks=true, urlcolor=accent, linkcolor=accent}
+
+% ── Section titles ───────────────────────────────────────────────────────────
+\setcounter{secnumdepth}{0}
+\titleformat{\section}
+  {\large\bfseries\color{accent}}
+  {}{0em}{}
+  [{\color{accent!40}\titlerule[0.6pt]}]
+\titlespacing{\section}{0pt}{2.2em}{0.9em}
+
+% ── Misc ─────────────────────────────────────────────────────────────────────
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.5em, itemsep=0.3em, topsep=0.4em}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{document}
+\pagestyle{empty}
+
+%======================
+% Header
+%======================
+\noindent
+\begin{minipage}[c]{0.68\textwidth}
+  {\fontsize{26}{30}\selectfont\bfseries Luca Hindelang}\\[0.35em]
+  {\color{muted}\large Mechatronik \,|\, Digital Engineering}\\[0.75em]
+  \faEnvelope\;\href{mailto:contact@lucahindelang.com}{contact@lucahindelang.com}\\[0.25em]
+  \faHome\;\href{https://lucahindelang.com}{lucahindelang.com}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.24\textwidth}
+  \raggedleft
+  \includegraphics[width=3.2cm,height=3.8cm,keepaspectratio]{Profilbild.JPEG}
+\end{minipage}
+
+\vspace{0.6em}
+\noindent{\color{accent}\rule{\textwidth}{1pt}}
+\vspace{0.2em}
+
+%======================
+% Ausbildung
+%======================
+\section{Ausbildung}
+
+\textbf{Ingenieurkolleg Reutte} \hfill \textcolor{muted}{2025 -- Sept. 2027}\\
+Mechatronik -- Digital Engineering\\[0.7em]
+
+\textbf{Multivac Maschinenbau GmbH} \hfill \textcolor{muted}{2017 -- 2021}\\
+Mechatronik -- Fertigungs-/SPS-Technik
+
+%======================
+% Weitere Aus- und Weiterbildungen
+%======================
+\section{Weitere Aus- und Weiterbildungen}
+
+\begin{itemize}
+  \item Certified WinCC Open Architecture Basic Training
+  \item Schaltberechtigung für Hoch- und Niederspannungsanlagen
+  \item Kursarbeit C++: theoretische und praktische Programmierung
+\end{itemize}
+
+%======================
+% Beruf und Erfahrung
+%======================
+\section{Beruf und Erfahrung}
+
+\textbf{Plansee SE} \hfill \textcolor{muted}{2022 -- 2025}\\
+Elektriker -- Facility und SCADA Systeme\\[0.7em]
+
+\textbf{Multivac Maschinenbau GmbH} \hfill \textcolor{muted}{2021 -- 2022}\\
+Mechatroniker -- Elektro-/Baugruppenmontage\\[0.7em]
+
+\textbf{Österreichisches Bundesheer} \hfill \textcolor{muted}{2022}\\
+Präsenzdienst
+
+%======================
+% Technische Stärken
+%======================
+\section{Technische Stärken}
+
+\begin{tabular}{@{}ll}
+  \textbf{Programmierung} & \quad C/C++ (Basics),\; Python (Basics)\\[0.25em]
+  \textbf{Software}       & \quad MS Office,\; VS Code,\; Docker,\; Git,\; Linux (Basics)
+\end{tabular}
+
+%======================
+% Sprachen
+%======================
+\section{Sprachen}
+
+Deutsch (Muttersprache)\quad\textcolor{muted}{|}\quad Englisch
+
+\end{document}

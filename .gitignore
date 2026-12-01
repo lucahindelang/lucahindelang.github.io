@@ -1,0 +1,20 @@
+# Betriebssystem / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.lnk
+.vscode/
+.idea/
+
+# Lokale / private Dateien – niemals veröffentlichen
+private/
+*.local.*
+.env
+.env.*
+
+# LaTeX-Zwischendateien
+cv/build/
+*.aux
+*.log
+*.out
+*.synctex.gz
