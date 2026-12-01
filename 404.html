@@ -17,6 +17,19 @@
       var m = p.match(/^\/work\/c_cpp\/(?:binary|arrays)\/(\w+)$/);
       var map = {
         "/home": "/",
+        // umbenannte Projekt-Repos (alte Adressen)
+        "/dhkonvention": "/forward-kinematics/",
+        "/lineareinterpolation": "/linear-interpolation/",
+        "/biegemoment": "/bending-moment/",
+        "/hxrechner": "/psychrometric-calculator/",
+        "/javascripteditor": "/js-console/",
+        "/guessinggame": "/number-guessing-game/",
+        "/snakegame": "/snake-game/",
+        "/easingball": "/easing-ball/",
+        "/steamengine": "/steam-engine/",
+        "/stepcounter": "/step-counter/",
+        "/currencyexchange": "/currency-exchange/",
+        "/passwordgenerator": "/password-generator/",
         "/work/c_cpp/binary": "/work/c_cpp/#binary",
         "/work/c_cpp/arrays": "/work/c_cpp/#arrays",
         "/work/html_css_js/webdev": "/work/html_css_js/#webdev",
@@ -34,7 +47,12 @@
       var ids = { printbinary: "printBinary", setbit: "setBit", clearbit: "clearBit", togglebit: "toggleBit",
                   maxvalue: "maxValue", minvalue: "minValue", sumvalue: "sumValue", averagevalue: "averageValue" };
       var target = map[p] || (m && ids[m[1]] && "/work/c_cpp/#" + ids[m[1]]);
-      if (target) location.replace(target);
+      if (!target) {
+        // auch Unterseiten alter Repos weiterleiten, z. B. /snakegame/index.html
+        var seg = map["/" + p.split("/")[1]];
+        if (seg && /^\/[a-z-]+\/$/.test(seg)) target = seg + p.split("/").slice(2).join("/");
+      }
+      if (target) location.replace(target + location.search + location.hash);
     })();
   </script>
   <script src="/assets/js/main.js" defer></script>
