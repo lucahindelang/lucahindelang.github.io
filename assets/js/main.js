@@ -216,10 +216,17 @@ function initToc() {
   const targets = links.map((a) => [a, document.getElementById(a.getAttribute("href").slice(1))]).filter(([, el]) => el);
   let ticking = false;
   const update = () => {
-    const line = window.innerHeight * 0.3;
+    const line = Math.max(window.innerHeight * 0.3, 160);
     let current = targets[0];
     targets.forEach((t) => { if (t[1].getBoundingClientRect().top <= line) current = t; });
     links.forEach((l) => l.classList.toggle("active", l === current[0]));
+    // Mobile Leiste: aktiven Eintrag horizontal ins Bild holen
+    const toc = current[0].parentElement;
+    if (toc.scrollWidth > toc.clientWidth) {
+      const a = current[0];
+      const left = a.offsetLeft - (toc.clientWidth - a.offsetWidth) / 2;
+      toc.scrollTo({ left, behavior: "smooth" });
+    }
     ticking = false;
   };
   window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
@@ -260,7 +267,12 @@ function initSmoothScroll() {
   const root = document.documentElement;
   const maxScroll = () => root.scrollHeight - window.innerHeight;
   const clamp = (v) => Math.max(0, Math.min(v, maxScroll()));
-  const navOffset = () => (document.querySelector(".site-header")?.offsetHeight || 0) + 16;
+  const navOffset = () => {
+    let h = (document.querySelector(".site-header")?.offsetHeight || 0) + 16;
+    const toc = document.querySelector(".toc");
+    if (toc && getComputedStyle(toc).position === "sticky" && getComputedStyle(toc).display === "flex") h += toc.offsetHeight;
+    return h;
+  };
 
   let current = window.scrollY;
   let target = current;

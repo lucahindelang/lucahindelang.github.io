@@ -45,7 +45,7 @@ body {
   flex-direction: column;
 }
 
-main { flex: 1; }
+main { flex: 1; overflow-x: clip; } /* Sicherheitsnetz gegen seitliches Wackeln auf dem Handy */
 
 img { max-width: 100%; display: block; }
 
@@ -110,13 +110,21 @@ h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 .6em; letter-spacing: -0.02em; }
 
 @media (max-width: 680px) {
   .nav-toggle { display: block; }
+  /* Menü hängt direkt unter dem Header. Geschlossen ist es unsichtbar und nicht
+     klickbar – kein Verschieben nach oben mehr (das ragte vorher in den Header). */
   .nav {
-    position: fixed; inset: var(--nav-h) 0 auto 0; flex-direction: column; align-items: stretch;
-    background: var(--black); padding: 1rem 1.25rem 1.5rem; gap: .25rem;
+    position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch;
+    background: var(--black); padding: .75rem 1.25rem 1.25rem; gap: .25rem;
     border-bottom: 1px solid rgba(255,255,255,.08);
-    transform: translateY(-120%); transition: transform .35s var(--ease);
+    box-shadow: 0 24px 40px -20px rgba(0,0,0,.6);
+    opacity: 0; visibility: hidden; transform: translateY(-8px); pointer-events: none;
+    transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s linear .25s;
   }
-  .nav-open .nav { transform: translateY(0); }
+  .nav-open .nav {
+    opacity: 1; visibility: visible; transform: none; pointer-events: auto;
+    transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s;
+  }
   .nav a { padding: .8rem 1rem; font-size: 16px; }
   .nav a[aria-current="page"]::after { left: auto; right: 1rem; top: 50%; bottom: auto; transform: translateY(-50%); }
 }
@@ -309,8 +317,24 @@ a.card:hover .card-icon { background: var(--pink); }
 .load-preview small { color: rgba(255,255,255,.5); font-size: 12px; max-width: 320px; }
 
 /* ---------- Code-Doku ---------- */
-.doc-layout { display: grid; grid-template-columns: 220px 1fr; gap: 3rem; align-items: start; }
-@media (max-width: 960px) { .doc-layout { grid-template-columns: 1fr; } .toc { display: none; } }
+.doc-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 3rem; align-items: start; }
+.doc-layout > * { min-width: 0; } /* Code-Blöcke dürfen das Layout nicht verbreitern */
+
+/* Handy/Tablet: Inhaltsverzeichnis als wischbare Leiste unter dem Header */
+@media (max-width: 960px) {
+  .doc-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .toc {
+    position: sticky; top: var(--nav-h); z-index: 20;
+    display: flex; gap: .4rem; overflow-x: auto; scrollbar-width: none;
+    margin: 0 -1.25rem; padding: .6rem 1.25rem;
+    background: rgba(255,255,255,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--gray-1);
+  }
+  .toc::-webkit-scrollbar { display: none; }
+  .toc h4 { display: none; }
+  .toc a { flex: none; border: 1px solid var(--gray-2); border-radius: 999px; padding: .3rem .8rem; font-size: 13px; }
+  .toc a.active { background: var(--pink); border-color: var(--pink); color: var(--white); }
+}
 
 .toc { position: sticky; top: calc(var(--nav-h) + 24px); font-size: 13.5px; }
 .toc h4 { font-size: 12px; color: var(--gray-3); text-transform: uppercase; letter-spacing: .1em; margin: 1.5rem 0 .5rem; }
