@@ -220,8 +220,8 @@ h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 .6em; letter-spacing: -0.02em; }
 .btn.pink:hover { background: var(--black); border-color: var(--black); box-shadow: 0 10px 24px -10px rgba(0,0,0,.5); }
 .btn.ghost { background: transparent; color: var(--black); }
 .btn.ghost:hover { color: var(--white); }
-.dark .btn.ghost, .hero .btn.ghost { color: var(--white); border-color: rgba(255,255,255,.35); }
-.dark .btn.ghost:hover, .hero .btn.ghost:hover { border-color: var(--pink); }
+.dark .btn.ghost, .hero .btn.ghost, .cv-cta .btn.ghost { color: var(--white); border-color: rgba(255,255,255,.35); }
+.dark .btn.ghost:hover, .hero .btn.ghost:hover, .cv-cta .btn.ghost:hover { border-color: var(--pink); }
 .btn.sm { padding: .5rem .95rem; font-size: 13px; }
 .btn svg { width: 16px; height: 16px; flex: none; }
 
