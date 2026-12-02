@@ -26,7 +26,7 @@ assets/img/               profile.jpg, favicon.svg
 ## Anpassen
 - **Links / E-Mail / LinkedIn / CV-PDF**: `SITE` oben in `assets/js/main.js`.
 - **Header & Footer**: werden per JS auf jeder Seite eingefügt – nur in `main.js` ändern.
-- **Profilbild**: `assets/img/profile.jpg` (quadratisch, ~600×600). Fehlt es, erscheint „l.h.“.
+- **Profilbild**: `assets/img/profile.jpg` (quadratisch, ~600×600). Fehlt es, erscheint das Logo.
 
 ## Datenschutz / keine sensiblen Daten
 - Keine Cookies, kein Tracking, keine Google Fonts, keine externen Skripte.

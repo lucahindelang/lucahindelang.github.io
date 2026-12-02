@@ -26,6 +26,9 @@ const mail = () => `${SITE.mailUser}@${SITE.mailDomain}`;
 const isExternal = (u) => /^https?:\/\//.test(u);
 const resolve = (u) => (isExternal(u) || u.startsWith("/") ? u : ROOT + u);
 
+// Logo "lh_" als Vektor (gleiche Form wie assets/img/favicon.svg)
+const LOGO = '<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 16H14V46M8.5 46H19.2M27.3 16V46M27.3 35.5c0-4.6 2.4-7.5 5.8-7.5s5.4 2.6 5.4 7V46"/></g><rect x="44" y="43.3" width="12.5" height="5.4" rx="1.2" fill="#e0358a"/></svg>';
+
 const ICONS = {
   mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
   github: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>',
@@ -49,7 +52,7 @@ function renderHeader() {
   header.innerHTML = `
     <div class="container">
       <a class="brand" href="${ROOT}index.html" aria-label="Startseite">
-        <span class="brand-mark">l.h.</span>
+        <span class="brand-mark">${LOGO}</span>
         <span class="brand-name">luca<span>.</span>hindelang</span>
       </a>
       <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="main-nav">
@@ -100,7 +103,7 @@ function renderFooter() {
     <div class="container">
       <div class="footer-top">
         <div>
-          <a class="brand" href="${ROOT}index.html"><span class="brand-mark">l.h.</span><span class="brand-name">luca<span>.</span>hindelang</span></a>
+          <a class="brand" href="${ROOT}index.html"><span class="brand-mark">${LOGO}</span><span class="brand-name">luca<span>.</span>hindelang</span></a>
           <p>Mechatroniker, Technik-Enthusiast und detailverliebter Tüftler.</p>
         </div>
         <nav class="footer-links" aria-label="Rechtliches">
@@ -238,7 +241,7 @@ function initPortrait() {
   document.querySelectorAll(".portrait-frame img").forEach((img) => {
     const fail = () => {
       img.replaceWith(Object.assign(document.createElement("span"), {
-        className: "portrait-fallback", innerHTML: "l<span>.</span>h<span>.</span>",
+        className: "portrait-fallback", innerHTML: LOGO,
       }));
     };
     if (img.complete && img.naturalWidth === 0) fail();

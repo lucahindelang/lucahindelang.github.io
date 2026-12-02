@@ -85,6 +85,10 @@ h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 .6em; letter-spacing: -0.02em; }
   background: var(--black-3); border: 1px solid rgba(255,255,255,.12); border-radius: 9px;
   font-size: 13px; letter-spacing: -.04em; transition: border-color .3s var(--ease), transform .3s var(--ease);
 }
+.brand-mark svg { width: 100%; height: 100%; display: block; }
+/* Cursor blinkt beim Hovern – auch bei "Bewegung reduzieren", daher !important */
+.brand:hover .brand-mark rect, .brand:focus-visible .brand-mark rect { animation: blink 1.1s steps(1) infinite !important; }
+.portrait-fallback svg { width: 180px; height: 180px; display: block; }
 .brand:hover .brand-mark { border-color: var(--pink); transform: rotate(-6deg); }
 .brand-name span { color: var(--pink); }
 
