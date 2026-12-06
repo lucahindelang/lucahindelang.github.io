@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C/C++ Code · luca.hindelang</title>
+  <meta name="description" content="C/C++ functions for binary numbers and arrays – with step-by-step explanations.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="alternate" hreflang="de" href="https://www.lucahindelang.com/work/c_cpp/">
+  <link rel="alternate" hreflang="en" href="https://www.lucahindelang.com/en/work/c_cpp/">
+  <link rel="alternate" hreflang="x-default" href="https://www.lucahindelang.com/work/c_cpp/">
+  <link rel="icon" href="../../../assets/img/favicon.svg?v=202612061900" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/style.css?v=202612061900">
+  <script src="../../../assets/js/main.js?v=202612061900" defer></script>
+</head>
+<body data-root="../../../" data-page="work">
+
+<main id="main">
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Work</a><span class="sep">/</span><span>C/C++</span></nav>
+      <h1>C/C++ <span class="accent">Code</span></h1>
+      <p class="lead">Reusable functions for microcontrollers and other C/C++ projects – each with code, explanation and example.</p>
+      <div class="tags" style="margin-top:1.5rem">
+        <a class="tag" href="https://isocpp.org/" target="_blank" rel="noopener noreferrer">isocpp.org ↗</a>
+        <a class="tag" href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer">VS Code ↗</a>
+        <a class="tag" href="https://platformio.org/" target="_blank" rel="noopener noreferrer">PlatformIO ↗</a>
+        <a class="tag" href="https://www.arduino.cc/" target="_blank" rel="noopener noreferrer">Arduino ↗</a>
+        <a class="tag" href="https://www.espressif.com/" target="_blank" rel="noopener noreferrer">Espressif ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container doc-layout">
+      <aside class="toc" aria-label="Contents">
+        <h4>Binary Numbers</h4>
+        <a href="#printBinary">printBinary</a>
+        <a href="#setBit">setBit</a>
+        <a href="#clearBit">clearBit</a>
+        <a href="#toggleBit">toggleBit</a>
+        <h4>Arrays</h4>
+        <a href="#maxValue">maxValue</a>
+        <a href="#minValue">minValue</a>
+        <a href="#sumValue">sumValue</a>
+        <a href="#averageValue">averageValue</a>
+      </aside>
+
+      <div>
+        <!-- ================= BINARY NUMBERS ================= -->
+        <div class="doc-group" id="binary">
+          <span class="kicker">Part 1</span>
+          <h2>Working with Binary Numbers</h2>
+          <p>Printing, setting, clearing and toggling bits – essential for register and flag logic in microcontroller programming.</p>
+
+          <!-- printBinary -->
+          <article class="fn reveal" id="printBinary">
+            <div class="fn-head"><h3>printBinary</h3><span class="tag pink">template</span><span class="tag">Serial</span></div>
+            <p>Prints the binary representation of a variable.</p>
+            <div class="code" data-lang="cpp"><pre>
+template &lt;typename T&gt;
+void printBinary(T input) {
+    for (int8_t i = sizeof(input) * 8 - 1; i &gt;= 0; i--) {
+        T mask = 1 &lt;&lt; i;
+        if (mask &amp; input) {
+            Serial.print('1');
+        }
+        else {
+            Serial.print('0');
+        }
+        if (i &amp;&amp; (i % 4 == 0)) {
+            Serial.print(' ');
+        }
+    }
+    Serial.println();
+}</pre></div>
+            <details class="explain">
+              <summary>Explained step by step</summary>
+              <ol class="steps">
+                <li><code>template &lt;typename T&gt;</code><br>A <a href="https://www.learncpp.com/cpp-tutorial/function-templates/" target="_blank" rel="noopener noreferrer">template</a> lets a function handle multiple data types. Here, the template parameter named <code>T</code> is declared.</li>
+                <li><code>void printBinary(T input)</code><br>The function definition: no return value (<code>void</code>), name <code>printBinary</code> and one parameter <code>input</code> of type <code>T</code>. <code>T</code> is replaced by the actual data type only when the function is called.</li>
+                <li><code>for (int8_t i = sizeof(input) * 8 - 1; i &gt;= 0; i--)</code><br>The loop runs from the most significant to the least significant bit. The start value equals the number of bits of the variable (bytes × 8) minus 1.</li>
+                <li><code>T mask = 1 &lt;&lt; i</code><br>The “1” is shifted left by <code>i</code> positions (left shift). <code>mask</code> therefore contains exactly one set bit at position <code>i</code>.</li>
+                <li><code>if (mask &amp; input) … else …</code><br>If the bitwise AND of <code>mask</code> and <code>input</code> is non-zero, the bit is set → <code>'1'</code>, otherwise <code>'0'</code>.</li>
+                <li><code>if (i &amp;&amp; (i % 4 == 0))</code><br>If <code>i</code> is non-zero and divisible by 4, a space is inserted – producing readable groups of four.</li>
+                <li><code>Serial.print() / Serial.println()</code><br><code>print()</code> writes the content to the serial interface, <code>println()</code> additionally appends a carriage return (<code>\r</code>) and line feed (<code>\n</code>).</li>
+              </ol>
+              <div class="example">
+                <div class="box"><b>Call</b><pre>uint8_t number = 39;
+printBinary(number);</pre></div>
+                <div class="box"><b>Processing</b><pre>i = 7 → mask = 1000 0000
+mask &amp; input → '0' or '1'</pre></div>
+                <div class="box"><b>Output</b><pre class="bits">0010 0111</pre></div>
+              </div>
+            </details>
+          </article>
+
+          <!-- setBit -->
+          <article class="fn reveal" id="setBit">
+            <div class="fn-head"><h3>setBit</h3><span class="tag pink">inline</span><span class="tag">OR |</span></div>
+            <p>Sets individual bits to “1”.</p>
+            <div class="code" data-lang="cpp"><pre>
+inline uint32_t setBit(uint32_t command, uint8_t bitIndex) {
+    return command | (1 &lt;&lt; bitIndex);
+}</pre></div>
+            <details class="explain">
+              <summary>Explained step by step</summary>
+              <ol class="steps">
+                <li><code>inline</code><br>With <a href="https://learn.microsoft.com/en-us/cpp/cpp/inline-functions-cpp?view=msvc-170" target="_blank" rel="noopener noreferrer">inline functions</a>, the compiler can avoid the overhead of a function call where worthwhile.</li>
+                <li><code>uint32_t setBit(uint32_t command, uint8_t bitIndex)</code><br>Function definition with return type <code>uint32_t</code>, name <code>setBit</code> and the parameters <code>command</code> and <code>bitIndex</code>.</li>
+                <li><code>1 &lt;&lt; bitIndex</code><br>Creates a bit mask in which only the bit at position <code>bitIndex</code> is 1.</li>
+                <li><code>command | (1 &lt;&lt; bitIndex)</code><br>The bitwise OR combines mask and original value: all bits are preserved and the selected bit is set to 1.</li>
+              </ol>
+              <div class="example">
+                <div class="box"><b>Call</b><pre>uint8_t number = 39;
+uint8_t index = 3;
+printBinary(number);
+number = setBit(number, index);
+printBinary(number);</pre></div>
+                <div class="box"><b>Processing</b><pre>command = 0010 0111
+mask    = 0000 1000
+result  = 0010 1111</pre></div>
+                <div class="box"><b>Output</b><pre class="bits">0010 0111
+0010 <span class="hl">1</span>111</pre></div>
+              </div>
+            </details>
+          </article>
+
+          <!-- clearBit -->
+          <article class="fn reveal" id="clearBit">
+            <div class="fn-head"><h3>clearBit</h3><span class="tag pink">inline</span><span class="tag">AND &amp; · NOT ~</span></div>
+            <p>Clears individual bits to “0”.</p>
+            <div class="code" data-lang="cpp"><pre>
+inline uint32_t clearBit(uint32_t command, uint8_t bitIndex) {
+    return command &amp; ~(1 &lt;&lt; bitIndex);
+}</pre></div>
+            <details class="explain">
+              <summary>Explained step by step</summary>
+              <ol class="steps">
+                <li><code>inline</code><br>The compiler may replace the function call directly and thus save overhead.</li>
+                <li><code>~(1 &lt;&lt; bitIndex)</code><br>Creates a bit mask in which only the bit at position <code>bitIndex</code> is 0 – all others are 1.</li>
+                <li><code>command &amp; ~(1 &lt;&lt; bitIndex)</code><br>The bitwise AND preserves all other bits and clears exactly the selected bit.</li>
+                <li><code>return</code><br>Returns the new value with the cleared bit.</li>
+              </ol>
+              <div class="example">
+                <div class="box"><b>Call</b><pre>uint8_t number = 47;
+uint8_t index = 3;
+printBinary(number);
+number = clearBit(number, index);
+printBinary(number);</pre></div>
+                <div class="box"><b>Processing</b><pre>command = 0010 1111
+mask    = 1111 0111
+result  = 0010 0111</pre></div>
+                <div class="box"><b>Output</b><pre class="bits">0010 1111
+0010 <span class="hl">0</span>111</pre></div>
+              </div>
+            </details>
+          </article>
+
+          <!-- toggleBit -->
+          <article class="fn reveal" id="toggleBit">
+            <div class="fn-head"><h3>toggleBit</h3><span class="tag pink">inline</span><span class="tag">XOR ^</span></div>
+            <p>Inverts individual bits.</p>
+            <div class="code" data-lang="cpp"><pre>
+inline uint32_t toggleBit(uint32_t command, uint8_t bitIndex) {
+    return command ^ (1 &lt;&lt; bitIndex);
+}</pre></div>
+            <details class="explain">
+              <summary>Explained step by step</summary>
+              <ol class="steps">
+                <li><code>inline</code><br>The compiler may replace the function call directly and thus save overhead.</li>
+                <li><code>1 &lt;&lt; bitIndex</code><br>Creates a bit mask in which only the bit at position <code>bitIndex</code> is 1.</li>
+                <li><code>command ^ (1 &lt;&lt; bitIndex)</code><br>The bitwise exclusive OR flips exactly the selected bit (0 → 1, 1 → 0); all others remain unchanged.</li>
+                <li><code>return</code><br>Returns the new value with the toggled bit.</li>
+              </ol>
+              <div class="example">
+                <div class="box"><b>Call</b><pre>uint8_t number = 47;
+uint8_t index = 3;
+printBinary(number);
+number = toggleBit(number, index);
+printBinary(number);</pre></div>
+                <div class="box"><b>Processing</b><pre>command = 0010 1111
+mask    = 0000 1000
+result  = 0010 0111</pre></div>
+                <div class="box"><b>Output</b><pre class="bits">0010 1111
+0010 <span class="hl">0</span>111</pre></div>
+              </div>
+            </details>
+          </article>
+        </div>
+
+        <!-- ================= ARRAYS ================= -->
+        <div class="doc-group" id="arrays">
+          <span class="kicker">Part 2</span>
+          <h2>Working with Arrays</h2>
+          <p>Generic functions for maximum, minimum, sum and average – as templates for any numeric type.</p>
+
+          <!-- maxValue -->
+          <article class="fn reveal" id="maxValue">
+            <div class="fn-head"><h3>maxValue</h3><span class="tag pink">template</span></div>
+            <p>Returns the largest value of an array.</p>
+            <div class="code" data-lang="cpp"><pre>
+template &lt;typename T&gt;
+T maxValue(T array[], int size) {
+    T maxVal = array[0];
+    for (int i = 1; i &lt; size; i++) {
+        if (array[i] &gt; maxVal) {
+            maxVal = array[i];
+        }
+    }
+    return maxVal;
+}</pre></div>
+            <details class="explain">
+              <summary>Explained step by step</summary>
+              <ol class="steps">
+                <li><code>template &lt;typename T&gt;</code><br>A <a href="https://www.learncpp.com/cpp-tutorial/function-templates/" target="_blank" rel="noopener noreferrer">template</a> makes the function usable for any data type.</li>
+                <li><code>T maxValue(T array[], int size)</code><br>Returns type <code>T</code>; takes the array and its size. The type <code>T</code> is determined when the function is called.</li>
+                <li><code>T maxVal = array[0]</code><br>Buffer for the largest value. Initially, the element at index 0 is assumed to be the largest.</li>
+                <li><code>for (int i = 1; i &lt; size; i++)</code><br>The loop compares all remaining elements. This is why the array size must be passed as well.</li>
+                <li><code>if (array[i] &gt; maxVal)</code><br>If the current element is larger than the current maximum …</li>
+                <li><code>maxVal = array[i]</code><br>… it becomes the new maximum.</li>
+                <li><code>return maxVal</code><br>After the loop, the largest value is returned.</li>
+              </ol>
+            </details>
+          </article>
+
+          <!-- minValue -->
+          <article class="fn reveal" id="minValue">
+            <div class="fn-head"><h3>minValue</h3><span class="tag pink">template</span></div>
+            <p>Returns the smallest value of an array.</p>
+            <div class="code" data-lang="cpp"><pre>
+template &lt;typename T&gt;
+T minValue(T array[], int size) {
+    T minVal = array[0];
+    for (int i = 1; i &lt; size; i++) {
+        if (array[i] &lt; minVal) {
+            minVal = array[i];
+        }
+    }
+    return minVal;
+}</pre></div>
+            <details class="explain">
+              <summary>Explained step by step</summary>
+              <ol class="steps">
+                <li><code>template &lt;typename T&gt;</code><br>A template makes the function usable for any data type.</li>
+                <li><code>T minValue(T array[], int size)</code><br>Returns type <code>T</code>; takes the array and its size.</li>
+                <li><code>T minVal = array[0]</code><br>Buffer for the smallest value. Initially, the element at index 0 is assumed to be the smallest.</li>
+                <li><code>for (int i = 1; i &lt; size; i++)</code><br>The loop compares all remaining elements.</li>
+                <li><code>if (array[i] &lt; minVal)</code><br>If the current element is smaller than the current minimum …</li>
+                <li><code>minVal = array[i]</code><br>… it becomes the new minimum.</li>
+                <li><code>return minVal</code><br>After the loop, the smallest value is returned.</li>
+              </ol>
+            </details>
+          </article>
+
+          <!-- sumValue -->
+          <article class="fn reveal" id="sumValue">
+            <div class="fn-head"><h3>sumValue</h3><span class="tag pink">template</span></div>
+            <p>Calculates the sum of the values of an array.</p>
+            <div class="code" data-lang="cpp"><pre>
+template &lt;typename T&gt;
+T sumValue(T array[], int size) {
+    T sum = 0;
+    for (int i = 0; i &lt; size; i++) {
+        sum += array[i];
+    }
+    return sum;
+}</pre></div>
+            <details class="explain">
+              <summary>Explained step by step</summary>
+              <ol class="steps">
+                <li><code>template &lt;typename T&gt;</code><br>A template makes the function usable for any data type.</li>
+                <li><code>T sumValue(T array[], int size)</code><br>Returns type <code>T</code>; takes the array and its size.</li>
+                <li><code>T sum = 0</code><br>Buffer for the (running) sum, initially 0.</li>
+                <li><code>for (int i = 0; i &lt; size; i++)</code><br>The loop iterates over all elements – starting at index 0.</li>
+                <li><code>sum += array[i]</code><br>In each iteration, the current element is added to the running sum.</li>
+                <li><code>return sum</code><br>Finally, the total sum is returned.</li>
+              </ol>
+            </details>
+          </article>
+
+          <!-- averageValue -->
+          <article class="fn reveal" id="averageValue">
+            <div class="fn-head"><h3>averageValue</h3><span class="tag pink">template</span></div>
+            <p>Calculates the average value of an array.</p>
+            <div class="code" data-lang="cpp"><pre>
+template &lt;typename T&gt;
+float averageValue(T array[], int size) {
+    T sum = 0;
+    for (int i = 0; i &lt; size; i++) {
+        sum += array[i];
+    }
+    float average = float(sum) / size;
+    return average;
+}</pre></div>
+            <details class="explain">
+              <summary>Explained step by step</summary>
+              <ol class="steps">
+                <li><code>template &lt;typename T&gt;</code><br>A template makes the function usable for any data type.</li>
+                <li><code>float averageValue(T array[], int size)</code><br>Takes the array and its size. The return type is <code>float</code> so that decimal places are preserved even for integer arrays.</li>
+                <li><code>T sum = 0</code><br>Buffer for the (running) sum, initially 0.</li>
+                <li><code>for (int i = 0; i &lt; size; i++)</code><br>The loop adds up all elements.</li>
+                <li><code>float average = float(sum) / size</code><br>The sum is converted to <code>float</code> and divided by the number of elements. The intermediate variable is for illustration only.</li>
+                <li><code>return average</code><br>The average is returned – the calculation could also be placed directly in the return statement.</li>
+              </ol>
+            </details>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>

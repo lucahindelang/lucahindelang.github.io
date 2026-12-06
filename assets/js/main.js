@@ -22,6 +22,39 @@ const SITE = {
 
 const ROOT = document.body.dataset.root || "";
 const PAGE = document.body.dataset.page || "";
+
+/* ---------- Sprache (DE unter /, EN unter /en/) ---------- */
+const LANG = document.documentElement.lang === "en" ? "en" : "de";
+const BASE = ROOT + (LANG === "en" ? "en/" : ""); // Basis für Seitenlinks der aktuellen Sprache
+const T = {
+  de: {
+    home: "Startseite", skip: "Zum Inhalt springen", mainNav: "Hauptnavigation",
+    menuOpen: "Menü öffnen", menuClose: "Menü schließen",
+    switchLabel: "EN", switchTitle: "English version", switchLang: "en",
+    tagline: "Mechatroniker · Automatisierung &amp; SCADA · Digital Engineering",
+    legal: "Rechtliches", contact: "Kontakt", privacy: "Datenschutz", imprint: "Impressum",
+    mail: "E-Mail", cv: "Lebenslauf (PDF)",
+    copy: "Kopieren", copied: "Kopiert ✓", error: "Fehler",
+    preview: "Live-Vorschau starten", loads: "Lädt", previewTitle: "Live-Vorschau",
+  },
+  en: {
+    home: "Home page", skip: "Skip to content", mainNav: "Main navigation",
+    menuOpen: "Open menu", menuClose: "Close menu",
+    switchLabel: "DE", switchTitle: "Deutsche Version", switchLang: "de",
+    tagline: "Mechatronics Technician · Automation &amp; SCADA · Digital Engineering",
+    legal: "Legal", contact: "Contact", privacy: "Privacy Policy", imprint: "Legal Notice",
+    mail: "Email", cv: "Resume (PDF)",
+    copy: "Copy", copied: "Copied ✓", error: "Error",
+    preview: "Start live preview", loads: "Loads", previewTitle: "Live preview",
+  },
+}[LANG];
+
+// Gleiche Seite in der anderen Sprache (Website liegt im Domain-Root)
+function altLangHref() {
+  const p = location.pathname;
+  const target = LANG === "en" ? p.replace(/^\/en(\/|$)/, "/") : "/en" + (p.startsWith("/") ? p : "/" + p);
+  return target + location.hash;
+}
 const mail = () => `${SITE.mailUser}@${SITE.mailDomain}`;
 const isExternal = (u) => /^https?:\/\//.test(u);
 const resolve = (u) => (isExternal(u) || u.startsWith("/") ? u : ROOT + u);
@@ -51,16 +84,17 @@ function renderHeader() {
   header.className = "site-header";
   header.innerHTML = `
     <div class="container">
-      <a class="brand" href="${ROOT}index.html" aria-label="Startseite">
+      <a class="brand" href="${BASE}index.html" aria-label="${T.home}">
         <span class="brand-mark">${LOGO}</span>
         <span class="brand-name">luca<span>.</span>hindelang</span>
       </a>
-      <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="main-nav">
+      <button class="nav-toggle" aria-label="${T.menuOpen}" aria-expanded="false" aria-controls="main-nav">
         <span></span><span></span><span></span>
       </button>
-      <nav class="nav" id="main-nav" aria-label="Hauptnavigation">
+      <nav class="nav" id="main-nav" aria-label="${T.mainNav}">
         ${nav.map(([id, label, href]) =>
-          `<a href="${ROOT}${href}"${PAGE === id ? ' aria-current="page"' : ""}>${label}</a>`).join("")}
+          `<a href="${BASE}${href}"${PAGE === id ? ' aria-current="page"' : ""}>${label}</a>`).join("")}
+        ${PAGE !== "404" ? `<a class="lang-switch" href="${altLangHref()}" hreflang="${T.switchLang}" lang="${T.switchLang}" title="${T.switchTitle}" aria-label="${T.switchTitle}">${T.switchLabel}</a>` : ""}
       </nav>
     </div>`;
   document.body.prepend(header);
@@ -68,14 +102,14 @@ function renderHeader() {
   const skip = document.createElement("a");
   skip.className = "skip-link";
   skip.href = "#main";
-  skip.textContent = "Zum Inhalt springen";
+  skip.textContent = T.skip;
   document.body.prepend(skip);
 
   const toggle = header.querySelector(".nav-toggle");
   toggle.addEventListener("click", () => {
     const open = document.body.classList.toggle("nav-open");
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
+    toggle.setAttribute("aria-label", open ? T.menuClose : T.menuOpen);
   });
   header.querySelectorAll(".nav a").forEach((a) =>
     a.addEventListener("click", () => document.body.classList.remove("nav-open")));
@@ -84,10 +118,10 @@ function renderHeader() {
 /* ---------- Footer ---------- */
 function socialLinks(cls = "icon-btn") {
   const items = [
-    [`mailto:${mail()}`, "E-Mail", ICONS.mail],
+    [`mailto:${mail()}`, T.mail, ICONS.mail],
     SITE.linkedin && [SITE.linkedin, "LinkedIn", ICONS.linkedin],
     [SITE.github, "GitHub", ICONS.github],
-    SITE.cvPdf && [resolve(SITE.cvPdf), "Lebenslauf (PDF)", ICONS.cv],
+    SITE.cvPdf && [resolve(LANG === "en" ? SITE.cvPdfEn : SITE.cvPdf), T.cv, ICONS.cv],
   ].filter(Boolean);
   return items.map(([href, label, icon]) => {
     const ext = isExternal(href) ? ' target="_blank" rel="noopener noreferrer"' : "";
@@ -103,13 +137,13 @@ function renderFooter() {
     <div class="container">
       <div class="footer-top">
         <div>
-          <a class="brand" href="${ROOT}index.html"><span class="brand-mark">${LOGO}</span><span class="brand-name">luca<span>.</span>hindelang</span></a>
-          <p>Mechatroniker · Automatisierung &amp; SCADA · Digital Engineering</p>
+          <a class="brand" href="${BASE}index.html"><span class="brand-mark">${LOGO}</span><span class="brand-name">luca<span>.</span>hindelang</span></a>
+          <p>${T.tagline}</p>
         </div>
-        <nav class="footer-links" aria-label="Rechtliches">
-          <a href="${ROOT}contact/index.html">Kontakt</a>
-          <a href="${ROOT}dataprivacy/index.html">Datenschutz</a>
-          <a href="${ROOT}legalnotice/index.html">Impressum</a>
+        <nav class="footer-links" aria-label="${T.legal}">
+          <a href="${BASE}contact/index.html">${T.contact}</a>
+          <a href="${BASE}dataprivacy/index.html">${T.privacy}</a>
+          <a href="${BASE}legalnotice/index.html">${T.imprint}</a>
         </nav>
       </div>
       <div class="footer-bottom">
@@ -176,15 +210,15 @@ function initCode() {
     if (block.dataset.lang !== "text") pre.innerHTML = highlight(raw);
     const bar = document.createElement("div");
     bar.className = "code-bar";
-    bar.innerHTML = `<span>${block.dataset.lang || "cpp"}</span><button class="copy-btn" type="button">Kopieren</button>`;
+    bar.innerHTML = `<span>${block.dataset.lang || "cpp"}</span><button class="copy-btn" type="button">${T.copy}</button>`;
     block.prepend(bar);
     const btn = bar.querySelector("button");
     btn.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(raw);
-        btn.textContent = "Kopiert ✓"; btn.classList.add("done");
-      } catch { btn.textContent = "Fehler"; }
-      setTimeout(() => { btn.textContent = "Kopieren"; btn.classList.remove("done"); }, 1600);
+        btn.textContent = T.copied; btn.classList.add("done");
+      } catch { btn.textContent = T.error; }
+      setTimeout(() => { btn.textContent = T.copy; btn.classList.remove("done"); }, 1600);
     });
   });
 }
@@ -198,12 +232,12 @@ function initPreviews() {
     btn.className = "load-preview";
     const url = new URL(src, location.href);
     const label = url.origin === location.origin ? url.pathname.replace(/\/$/, "") : url.host;
-    btn.innerHTML = `<span class="play">${ICONS.play}</span><span>Live-Vorschau starten</span>
-      <small>Lädt ${label}</small>`;
+    btn.innerHTML = `<span class="play">${ICONS.play}</span><span>${T.preview}</span>
+      <small>${T.loads} ${label}</small>`;
     btn.addEventListener("click", () => {
       const f = document.createElement("iframe");
       f.src = url.href;
-      f.title = body.dataset.title || "Live-Vorschau";
+      f.title = body.dataset.title || T.previewTitle;
       f.loading = "lazy";
       f.setAttribute("allow", "fullscreen");
       body.replaceChildren(f);

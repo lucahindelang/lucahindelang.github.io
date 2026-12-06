@@ -23,6 +23,11 @@ assets/js/main.js         Header, Footer, Navigation, Konfiguration (SITE)
 assets/img/               profile.jpg, favicon.svg
 ```
 
+## Englische Version
+- Unter `en/` liegt jede Seite noch einmal auf Englisch – gleiche Ordnerstruktur, `<html lang="en">`, `data-root` eine Ebene tiefer.
+- Header, Footer, Buttons und der Sprachumschalter (DE/EN) kommen aus `main.js` (Objekt `T`), abhängig vom `lang`-Attribut.
+- Bei Textänderungen immer **beide** Sprachversionen anpassen. Jede Seite verweist per `hreflang` auf ihr Gegenstück.
+
 ## Anpassen
 - **Links / E-Mail / LinkedIn / CV-PDF**: `SITE` oben in `assets/js/main.js`.
 - **Header & Footer**: werden per JS auf jeder Seite eingefügt – nur in `main.js` ändern.
