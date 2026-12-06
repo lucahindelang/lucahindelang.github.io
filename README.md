@@ -11,11 +11,11 @@ VS Code → Rechtsklick auf `index.html` → **Open with Live Server**
 index.html                Home
 cv/                       Qualifikationen & Stärken
 work/                     Übersicht
+  general/                Tools & Anwendungen (Browser-Rechner, weitere Repos)
   c_cpp/                  C/C++ Funktionen (Binär & Arrays)
-  html_css_js/            GuessingGame, SnakeGame, EasingBall
   python/                 StepCounter, CurrencyExchange
   autodesk_fusion/        SteamEngine
-  general/                Tools & Anwendungen (Browser-Rechner, weitere Repos)
+  html_css_js/            GuessingGame, SnakeGame, EasingBall
 contact/ dataprivacy/ legalnotice/
 404.html                  leitet alte Google-Sites-URLs um
 assets/css/style.css      gesamtes Styling
