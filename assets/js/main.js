@@ -104,7 +104,7 @@ function renderFooter() {
       <div class="footer-top">
         <div>
           <a class="brand" href="${ROOT}index.html"><span class="brand-mark">${LOGO}</span><span class="brand-name">luca<span>.</span>hindelang</span></a>
-          <p>Mechatroniker, Technik-Enthusiast und detailverliebter Tüftler.</p>
+          <p>Mechatroniker · Automatisierung &amp; SCADA · Digital Engineering</p>
         </div>
         <nav class="footer-links" aria-label="Rechtliches">
           <a href="${ROOT}contact/index.html">Kontakt</a>
